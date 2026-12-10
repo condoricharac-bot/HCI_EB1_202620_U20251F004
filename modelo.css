@@ -1,0 +1,75 @@
+/* ==========================================================================
+ECO - HUELLA PERÚ | Hoja de Estilos Personalizada
+Regla Cromática: 60% Blanco (#FFFFFF) / 30% Azul (#0F4C81) / 10% Verde (#10B981)
+========================================================================== */
+
+:root {
+--eco-white: #FFFFFF;
+--eco-surface: #F8FAFC;
+--eco-blue: #0F4C81;
+--eco-blue-light: #1E6BB8;
+--eco-blue-dark: #093154;
+--eco-green: #10B981;
+--eco-green-hover: #059669;
+}
+
+/* 60% Blanco dominante en el cuerpo de la aplicación */
+body {
+background-color: var(--eco-white);
+color: #1E293B;
+font-family: 'Inter', sans-serif;
+overflow-x: hidden;
+}
+
+/* Transiciones fluidas entre las 3 interfaces principales */
+.tab-panel {
+display: none;
+animation: fadeInPanel 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-panel.active {
+display: block;
+}
+
+@keyframes fadeInPanel {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* Animación suave para la barra de progreso ambiental */
+.progress-bar-fill {
+transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Efecto glassmorphism en la barra de navegación superior */
+.glass-nav {
+background: rgba(255, 255, 255, 0.92);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(15, 76, 129, 0.1);
+}
+
+/* Personalización de la barra de desplazamiento (Scrollbar) */
+::-webkit-scrollbar {
+width: 8px;
+height: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: var(--eco-surface);
+}
+
+::-webkit-scrollbar-thumb {
+background: var(--eco-blue);
+border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: var(--eco-blue-light);
+}

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO - HUELLA PERÚ | Acción Climática Inteligente</title>
+    
+    <!-- Tailwind CSS para diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Configuración de colores Tailwind (Regla 60 / 30 / 10) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ecoWhite: '#FFFFFF',
+                        ecoSurface: '#F8FAFC',
+                        ecoBlue: {
+                            DEFAULT: '#0F4C81',
+                            light: '#1E6BB8',
+                            dark: '#093154',
+                            soft: '#EBF3FA'
+                        },
+                        ecoGreen: {
+                            DEFAULT: '#10B981',
+                            hover: '#059669',
+                            soft: '#D1FAE5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-ecoGreen selection:text-white">
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <header class="glass-nav sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo SVG Nativo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('interface-1')">
+                    <div class="w-11 h-11 rounded-xl bg-ecoBlue flex items-center justify-center shadow-md shadow-ecoBlue/20">
+                        <svg class="w-6 h-6 text-ecoGreen" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.97 0-9-4.03-9-9 0-4.97 4.03-9 9-9 2.39 0 4.68.94 6.36 2.64C20.06 7.32 21 9.61 21 12c0 4.97-4.03 9-9 9z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m0 0l-3-3m3 3l3-3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-ecoBlue">ECO - HUELLA</span>
+                        <span class="block text-xs font-bold tracking-widest text-ecoGreen uppercase">PERÚ SOSTENIBLE</span>
+                    </div>
+                </div>
+
+                <!-- Selector Global de Segmento -->
+                <div class="hidden md:flex items-center bg-ecoSurface border border-ecoBlue/15 rounded-full p-1.5 shadow-inner">
+                    <span class="text-xs font-semibold text-ecoBlue px-3">Perfil Activo:</span>
+                    <select id="global-profile-selector" onchange="handleProfileChange(this.value)" class="bg-ecoBlue text-white text-xs font-semibold rounded-full px-4 py-2 outline-none cursor-pointer transition hover:bg-ecoBlue-light">
+                        <option value="estudiante">🎓 Estudiante Universitario</option>
+                        <option value="docente">🏛️ Docente / Directivo Superior</option>
+                        <option value="trabajador">💼 Trabajador / Operativo</option>
+                    </select>
+                </div>
+
+                <!-- Indicador de Ahorro CO2 -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-ecoGreen/10 border border-ecoGreen/30 rounded-xl px-3.5 py-2 flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ecoGreen animate-pulse"></span>
+                        <div class="text-right">
+                            <p class="text-[10px] font-bold uppercase text-ecoBlue/70 leading-none">Tu Ahorro CO₂</p>
+                            <p id="header-co2-saved" class="text-sm font-extrabold text-ecoBlue leading-tight">0.0 kg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector móvil -->
+            <div class="md:hidden pb-3">
+                <select id="mobile-profile-selector" onchange="handleProfileChange(this.value)" class="w-full bg-ecoBlue text-white text-sm font-semibold rounded-xl px-4 py-2.5 outline-none">
+                    <option value="estudiante">🎓 Perfil: Estudiante Universitario</option>
+                    <option value="docente">🏛️ Perfil: Docente / Directivo Superior</option>
+                    <option value="trabajador">💼 Perfil: Trabajador / Operativo</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-white pt-10 pb-12 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-ecoBlue-soft text-ecoBlue px-4 py-1.5 rounded-full text-xs font-bold tracking-wide">
+                        <svg class="w-4 h-4 text-ecoGreen" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>INICIATIVA AMBIENTAL NACIONAL • PERÚ 2026</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ecoBlue tracking-tight leading-tight">
+                        Reduce tu huella de carbono según tu <span class="text-ecoGreen underline decoration-ecoGreen/30 underline-offset-4">realidad económica</span> y horario.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                        Una plataforma diseñada para estudiantes universitarios, docentes y trabajadores del Perú. Descubre acciones ecológicas accesibles, mide tu impacto ambiental real y organiza tu rutina diaria sin afectar tu bolsillo.
+                    </p>
+
+                    <!-- Navegación entre las 3 Interfaces -->
+                    <div class="pt-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Selecciona un módulo interactivo:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="switchTab('interface-1')" id="btn-tab-1" class="tab-btn active flex items-center space-x-3 p-3.5 rounded-2xl border-2 border-ecoBlue bg-ecoBlue text-white text-left transition shadow-md">
+                                <div class="p-2 bg-white/15 rounded-xl shrink-0">
+                                    <svg class="w-5 h-5 text-ecoGreen" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] uppercase tracking-wider opacity-80 font-semibold">Módulo 01</span>
+                                    <span class="block text-sm font-bold leading-tight">Nivel Económico</span>
+                                </div>
+                            </button>
+
+                            <button onclick="switchTab('interface-2')" id="btn-tab-2" class="tab-btn flex items-center space-x-3 p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-ecoBlue hover:border-ecoBlue/40 text-left transition">
+                                <div class="p-2 bg-ecoBlue-soft rounded-xl shrink-0">
+                                    <svg class="w-5 h-5 text-ecoBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Módulo 02</span>
+                                    <span class="block text-sm font-bold leading-tight">Impacto Ambiental</span>
+                                </div>
+                            </button>
+
+                            <button onclick="switchTab('interface-3')" id="btn-tab-3" class="tab-btn flex items-center space-x-3 p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-ecoBlue hover:border-ecoBlue/40 text-left transition">
+                                <div class="p-2 bg-ecoBlue-soft rounded-xl shrink-0">
+                                    <svg class="w-5 h-5 text-ecoBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Módulo 03</span>
+                                    <span class="block text-sm font-bold leading-tight">Horarios y Rutinas</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagen Hero -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-ecoBlue">
+                        <img 
+                            src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=900&q=80" 
+                            alt="Paisaje natural de los Andes del Perú" 
+                            onerror="this.src='https://placehold.co/800x600/0F4C81/FFFFFF?text=ECO+HUELLA+PERU'"
+                            class="w-full h-72 sm:h-80 object-cover opacity-95"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-ecoBlue-dark/90 via-ecoBlue-dark/30 to-transparent flex flex-col justify-end p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 bg-ecoGreen text-white text-[11px] font-bold rounded-lg mb-2">META PERÚ 2030</span>
+                                    <h3 class="text-lg font-bold">Compromiso Colectivo</h3>
+                                    <p class="text-xs text-slate-200">Cada pequeña acción en casa, campus o trabajo suma.</p>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-md p-3 rounded-2xl text-center border border-white/20">
+                                    <span class="block text-xl font-extrabold text-ecoGreen">-40%</span>
+                                    <span class="text-[10px] uppercase tracking-wider">Emisiones</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- INTERFAZ 1: NIVEL ECONÓMICO -->
+        <section id="interface-1" class="tab-panel active space-y-8">
+            <div class="bg-ecoBlue rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center space-x-2 text-ecoGreen text-xs font-bold uppercase tracking-wider">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Interfaz 01 • Accesibilidad Económica</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Actividades Eficientes según tu Presupuesto (S/)</h2>
+                    <p class="text-sm text-slate-200">
+                        Filtra por tu perfil y capacidad económica mensual para obtener acciones realistas en el contexto peruano.
+                    </p>
+                </div>
+
+                <div class="w-full md:w-auto bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 space-y-2">
+                    <label for="budget-filter" class="block text-xs font-bold uppercase tracking-wider text-ecoGreen">Rango de Inversión Mensual:</label>
+                    <select id="budget-filter" onchange="renderEconomicRecommendations()" class="w-full md:w-64 bg-white text-ecoBlue font-bold text-sm rounded-xl px-4 py-2.5 outline-none cursor-pointer">
+                        <option value="todos">Todos los presupuestos</option>
+                        <option value="cero">S/ 0 (Costo Cero / Ahorro directo)</option>
+                        <option value="bajo">S/ 10 - S/ 50 (Inversión mínima)</option>
+                        <option value="medio">S/ 50 - S/ 200 (Equipamiento eco)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Segmentos Objetivo -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div onclick="handleProfileChange('estudiante')" id="card-seg-estudiante" class="segment-card cursor-pointer rounded-2xl p-5 border-2 border-ecoBlue bg-ecoBlue-soft/60 transition hover:shadow-md flex items-center space-x-4">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=200&q=80" alt="Estudiantes universitarios" onerror="this.src='https://placehold.co/150x150/0F4C81/FFFFFF?text=Estudiantes'" class="w-16 h-16 rounded-2xl object-cover shrink-0 border-2 border-white shadow">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase text-ecoGreen bg-ecoGreen/15 px-2 py-0.5 rounded-md">Segmento 1</span>
+                        <h3 class="text-base font-bold text-ecoBlue mt-1">Estudiantes Universitarios</h3>
+                        <p class="text-xs text-slate-600">Enfoque: Costo cero, movilidad en campus y ahorro.</p>
+                    </div>
+                </div>
+
+                <div onclick="handleProfileChange('docente')" id="card-seg-docente" class="segment-card cursor-pointer rounded-2xl p-5 border-2 border-slate-200 bg-white transition hover:border-ecoBlue/50 hover:shadow-md flex items-center space-x-4">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=200&q=80" alt="Docentes y superiores" onerror="this.src='https://placehold.co/150x150/0F4C81/FFFFFF?text=Docentes'" class="w-16 h-16 rounded-2xl object-cover shrink-0 border-2 border-white shadow">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase text-ecoBlue bg-ecoBlue-soft px-2 py-0.5 rounded-md">Segmento 2</span>
+                        <h3 class="text-base font-bold text-ecoBlue mt-1">Docentes y Superiores</h3>
+                        <p class="text-xs text-slate-600">Enfoque: Eficiencia energética, digitalización y liderazgo.</p>
+                    </div>
+                </div>
+
+                <div onclick="handleProfileChange('trabajador')" id="card-seg-trabajador" class="segment-card cursor-pointer rounded-2xl p-5 border-2 border-slate-200 bg-white transition hover:border-ecoBlue/50 hover:shadow-md flex items-center space-x-4">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=200&q=80" alt="Trabajadores generales" onerror="this.src='https://placehold.co/150x150/0F4C81/FFFFFF?text=Trabajadores'" class="w-16 h-16 rounded-2xl object-cover shrink-0 border-2 border-white shadow">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase text-ecoBlue bg-ecoBlue-soft px-2 py-0.5 rounded-md">Segmento 3</span>
+                        <h3 class="text-base font-bold text-ecoBlue mt-1">Trabajadores Generales</h3>
+                        <p class="text-xs text-slate-600">Enfoque: Transporte público, alimentación y hogar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Tarjetas Económicas -->
+            <div id="economic-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- INTERFAZ 2: IMPACTO AMBIENTAL -->
+        <section id="interface-2" class="tab-panel space-y-8">
+            <div class="bg-ecoBlue rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center space-x-2 text-ecoGreen text-xs font-bold uppercase tracking-wider">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span>Interfaz 02 • Medición y Diagnóstico</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Evaluador de Impacto Ambiental Real</h2>
+                    <p class="text-sm text-slate-200">
+                        Registra tus actividades diarias para calcular exactamente cuánto CO₂ estás evitando o emitiendo.
+                    </p>
+                </div>
+                <button onclick="resetCalculator()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-white/20 transition flex items-center space-x-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>Reiniciar Registro</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-ecoBlue mb-4 flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-ecoGreen" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Registrar Nueva Actividad Diaria</span>
+                        </h3>
+                        <form id="custom-activity-form" onsubmit="addCustomActivity(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-6">
+                                <label class="block text-xs font-bold text-slate-500 mb-1">Actividad realizada</label>
+                                <input type="text" id="custom-act-name" required placeholder="Ej. Uso de Metropolitano / Bicicleta" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-ecoBlue outline-none">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-slate-500 mb-1">Tipo de Impacto</label>
+                                <select id="custom-act-type" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:border-ecoBlue outline-none bg-white">
+                                    <option value="positivo">Reducción (-CO₂)</option>
+                                    <option value="emision">Emisión (+CO₂)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-slate-500 mb-1">Valor (kg CO₂)</label>
+                                <input type="number" id="custom-act-kg" step="0.1" min="0.1" max="50" required placeholder="2.5" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-ecoBlue outline-none">
+                            </div>
+                            <div class="sm:col-span-12 pt-1">
+                                <button type="submit" class="w-full bg-ecoGreen hover:bg-ecoGreen-hover text-white font-bold py-2.5 px-4 rounded-xl text-sm transition shadow-sm">
+                                    Registrar en mi Balance Ambiental
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-ecoBlue">Historial de Actividades Evaluadas</h3>
+                            <span id="activity-count-badge" class="text-xs font-bold bg-ecoBlue-soft text-ecoBlue px-3 py-1 rounded-full">0 actividades</span>
+                        </div>
+                        <div id="impact-activities-list" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- Panel de Resultados -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-ecoBlue text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-ecoGreen">Diagnóstico en Vivo</span>
+                                <h3 class="text-xl font-extrabold mt-1">Nivel de Impacto Ambiental</h3>
+                            </div>
+                            <div class="p-3 bg-ecoGreen/20 rounded-2xl text-ecoGreen">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/10 rounded-2xl p-5 border border-white/15 text-center">
+                            <p class="text-xs text-slate-300 uppercase font-semibold">Balance Neto Semanal</p>
+                            <p id="net-co2-display" class="text-4xl font-extrabold text-ecoGreen my-2">-0.0 kg CO₂</p>
+                            <span id="impact-level-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ecoGreen text-white">
+                                Impacto Saludable
+                            </span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span>Reducción Lograda</span>
+                                <span id="reduction-percentage">0% de la meta semanal</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-white/15 rounded-full overflow-hidden">
+                                <div id="impact-progress-bar" class="progress-bar-fill h-full bg-ecoGreen rounded-full" style="width: 10%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-white/15 space-y-3">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Equivalencia en la Naturaleza Peruana:</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-white/10 p-3.5 rounded-2xl">
+                                    <span id="trees-equivalent" class="block text-xl font-extrabold text-ecoGreen">0.0</span>
+                                    <span class="text-xs text-slate-200">Árboles de Queñua absorbiendo CO₂</span>
+                                </div>
+                                <div class="bg-white/10 p-3.5 rounded-2xl">
+                                    <span id="km-equivalent" class="block text-xl font-extrabold text-white">0 km</span>
+                                    <span class="text-xs text-slate-200">Evitados en auto particular</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERFAZ 3: HORARIOS Y RUTINAS -->
+        <section id="interface-3" class="tab-panel space-y-8">
+            <div class="bg-ecoBlue rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center space-x-2 text-ecoGreen text-xs font-bold uppercase tracking-wider">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Interfaz 03 • Planificación Inteligente</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Adaptación a tus Horarios y Jornada</h2>
+                    <p class="text-sm text-slate-200">
+                        Organizamos tus acciones sostenibles según tu bloque horario para que reducir tu huella de carbono sea natural.
+                    </p>
+                </div>
+
+                <div class="w-full md:w-auto bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 space-y-2">
+                    <label for="schedule-filter" class="block text-xs font-bold uppercase tracking-wider text-ecoGreen">Tipo de Jornada:</label>
+                    <select id="schedule-filter" onchange="renderScheduleTimeline()" class="w-full md:w-64 bg-white text-ecoBlue font-bold text-sm rounded-xl px-4 py-2.5 outline-none cursor-pointer">
+                        <option value="diurna">☀️ Jornada Diurna (Mañana / Tarde)</option>
+                        <option value="nocturna">🌙 Jornada Vespertina / Nocturna</option>
+                        <option value="hibrida">💻 Modalidad Híbrida / Remota</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <h3 id="schedule-title" class="text-xl font-extrabold text-ecoBlue">Cronograma Sostenible: Estudiante Universitario</h3>
+                        <p id="schedule-subtitle" class="text-sm text-slate-500">Optimizado para bloques académicos sin pérdida de tiempo.</p>
+                    </div>
+                    <span class="inline-flex items-center space-x-2 bg-ecoGreen-soft text-ecoBlue font-bold text-xs px-4 py-2 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-ecoGreen"></span>
+                        <span>Sincronizado con tu perfil</span>
+                    </span>
+                </div>
+
+                <div id="timeline-container" class="mt-8 space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-ecoBlue before:via-ecoGreen before:to-ecoBlue/20"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-ecoBlue text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-ecoGreen/40 flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-xl bg-ecoGreen flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-bold">Actividad Agregada</p>
+                <p id="toast-message" class="text-xs text-slate-200">Se actualizó tu impacto ambiental.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-ecoBlue text-white mt-16 border-t-4 border-ecoGreen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-ecoGreen" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.97 0-9-4.03-9-9 0-4.97 4.03-9 9-9 2.39 0 4.68.94 6.36 2.64C20.06 7.32 21 9.61 21 12c0 4.97-4.03 9-9 9z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight">ECO - HUELLA PERÚ</span>
+                        <p class="text-xs text-slate-300">Plataforma Educativa y Ciudadana de Acción Climática</p>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-300 text-center md:text-right">
+                    Diseñado bajo estándares UX/UI • Regla Cromática 60% Blanco / 30% Azul / 10% Verde.<br>
+                    © 2026 ECO - HUELLA PERÚ. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Archivo JavaScript externo -->
+    <script src="app.js"></script>
+</body>
+</html>
